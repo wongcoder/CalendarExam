@@ -8,7 +8,7 @@ import RadioGroup from "@material-ui/core/RadioGroup";
 import Radio from "@material-ui/core/Radio";
 import { withStyles } from "@material-ui/core/styles";
 import Paper from "@material-ui/core/Paper";
-import dateFns from "date-fns";
+import * as dateFns from "date-fns";
 import Typography from "@material-ui/core/Typography";
 import Button from "@material-ui/core/Button";
 import Card from "@material-ui/core/Card";
@@ -55,7 +55,7 @@ class EventObjects extends Component {
   }
 
   createEvents(item) {
-    const dateFormat = 'MM/DD/YYYY'
+    const dateFormat = 'MM/dd/yyyy'
     return (
       <ListItem
         button
@@ -180,7 +180,7 @@ class App extends Component {
   };
 
   renderHeader() {
-    const dateFormat = "MMMM YYYY";
+    const dateFormat = "MMMM yyyy";
     return (
       <div className="dateHeader">
         <Grid container justify="center">
@@ -202,7 +202,7 @@ class App extends Component {
 
   renderDayColumns() {
     // Programmatically rendering instead of writing Sunday, Monday, Tuesday... folliwng tutorial, is optional.
-    const dateFormat = "dddd"; // Consider putting this as a global variable later on
+    const dateFormat = "EEEE"; // Consider putting this as a global variable later on
     const days = [];
     const { classes } = this.props;
 
@@ -234,7 +234,7 @@ class App extends Component {
     const startDate = dateFns.startOfWeek(monthStart);
     const endDate = dateFns.endOfWeek(monthEnd);
 
-    const dateFormat = "D";
+    const dateFormat = "d";
     const rows = [];
 
     let days = [];
